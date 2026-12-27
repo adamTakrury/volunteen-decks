@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-ed-autorestore data-ed-build="1804b2ad6aaa" data-ed-gate><head><meta charset="utf-8">
+<html lang="ar" dir="rtl" data-ed-autorestore data-ed-build="82de562d83c7" data-ed-gate><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>من مشكلة إلى مشروع · آدم تكروري</title><meta name="robots" content="noindex"><meta name="claude:search" content="عرض تفاعلي بالعربية من 15 شريحة: قصة Volunteen من مشكلة إلى مشروع. الانتقال بالأسهم أو بالضغط، مع فيديوهات وأصوات. Arabic slide deck, lecture, presentation.">
 <style>
@@ -2105,6 +2105,18 @@ html:not(.mo-static) body:not(.mo-static) .evo:not(:has(.ev.hot.mo-shown)):has(.
 .tro-pic{height:652px}
 .zs span:not(.em){font-size:30px}
 
+/* الخلفية تملأ الشاشة كلها بأي نسبة (--ox/--oy من fx.js): بدون أطراف فاضية */
+#deck{overflow:visible}
+.slide{border-image:linear-gradient(180deg,#4E12AC 0%,#2E0670 55%,#2E0670 100%) fill 0 / 0 / var(--oy,0px) var(--ox,0px)}
+.slide::before,.slide::after{inset:calc(-1*var(--oy,0px)) calc(-1*var(--ox,0px)) !important}
+.fullvid{background:none}
+.cov-man{left:calc(-45px - var(--ox,0px));bottom:calc(-1*var(--oy,0px))}.cov-glow{left:calc(-40px - var(--ox,0px));bottom:calc(-1*var(--oy,0px))}
+/* شريحة الفيديو: نفس تدرّج الفيديو حواليه، بدون حافة ظاهرة */
+.slide:has(.fullvid){border-image-source:linear-gradient(180deg,#4c10ab var(--oy,0px),#470c9e calc(37.5% + var(--oy,0px)*.25),#3f0993 calc(62.5% - var(--oy,0px)*.25),#2d0570 calc(100% - var(--oy,0px)))}
+.slide:has(.fullvid)::before,.slide:has(.fullvid)::after{display:none}
+#progress-bar{top:calc(-1*var(--oy,0px));right:calc(-1*var(--ox,0px));transform:scaleX(calc(1 + var(--ox-n,0)/960));transform-origin:right}
+.slide .zs{margin:0}
+
 /* ── brand.css ── */
 /* جمعية التفاح · @نيطع: بنفسجي #430B98 مع أصفر وأخضر وزهري */
 :root{
@@ -2469,6 +2481,10 @@ body.ed-on .ed-img,body.ed-on .ed-blur,body.ed-on .ed-shape,body.ed-on .ed-textb
   <script>
 /* أصوات القصة: data-sfx="file@ms" على الشريحة (عند الدخول) أو على عنصر مدرّج (عند ظهوره بالضغط). M = كتم */
 (function(){
+  /* المساحة خارج 16:9 (بوحدات الشريحة) حتى تمتد الخلفية لأطراف الشاشة */
+  function room(){ var k=Math.min(innerWidth/1920,innerHeight/1080), r=document.documentElement.style;
+    var x=Math.max(0,(innerWidth/k-1920)/2); r.setProperty('--ox',x+'px'); r.setProperty('--ox-n',x); r.setProperty('--oy',Math.max(0,(innerHeight/k-1080)/2)+'px'); }
+  addEventListener('resize',room); room();
   var NOSND = /[?&](presenter|pvframe|static)\b/.test(location.search);
   var on = !NOSND && localStorage.getItem('deck-sfx') !== '0', cache = {}, timers = [];
   function snd(n){ if(!cache[n]){ cache[n]=new Audio('sfx/'+n+'.wav'); cache[n].preload='auto'; } return cache[n]; }
